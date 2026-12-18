@@ -243,4 +243,18 @@ public class UnitlessTest
         assertNotNull(s);
         assertTrue(s.isBlank(), "toString of the unitless is blank");
     }
+
+    /**
+     * Verify that {@link Unitless#ofSi(double, org.djunits.unit.UnitInterface)} treats the value as an SI value when the
+     * display unit has a scale factor.
+     */
+    @Test
+    public void testOfSiScaledUnit()
+    {
+        Unitless percent = new Unitless("%", "percent", 0.01, UnitSystem.OTHER);
+        Dimensionless half = percent.ofSi(0.5, percent);
+        assertEquals(0.5, half.si(), 1e-12);
+        assertEquals(50.0, half.getInUnit(), 1e-12);
+        assertSame(percent, half.getDisplayUnit());
+    }
 }
