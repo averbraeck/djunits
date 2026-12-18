@@ -210,7 +210,7 @@ public class ElectricCharge extends Quantity<ElectricCharge>
         /** The dimensions of electric charge, the Coulumb, is A.s. */
         public static final SIUnit SI_UNIT = SIUnit.of("As");
 
-        /** Gray. */
+        /** Coulomb. */
         public static final ElectricCharge.Unit C = new ElectricCharge.Unit("C", "C", "coulomb", IdentityScale.SCALE,
                 UnitSystem.SI_DERIVED, SIPrefixes.getSiPrefix(""));
 
