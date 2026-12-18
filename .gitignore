@@ -2,3 +2,7 @@
 /.flattened-pom.xml
 /.build-config/
 /.settings/
+
+# IntelliJ IDEA
+.idea/
+*.iml
