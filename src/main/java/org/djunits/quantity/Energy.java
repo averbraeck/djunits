@@ -172,9 +172,9 @@ public class Energy extends Quantity<Energy>
     }
 
     /**
-     * Calculate the multiplication of Energy and LinearDensity, which results in a Force scalar.
+     * Calculate the multiplication of Energy and LinearObjectDensity, which results in a Force scalar.
      * @param v scalar
-     * @return scalar as a multiplication of Energy and LinearDensity
+     * @return scalar as a multiplication of Energy and LinearObjectDensity
      */
     public Force multiply(final LinearObjectDensity v)
     {

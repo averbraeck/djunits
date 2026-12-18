@@ -36,8 +36,8 @@ public final class Constants
     public static final SIQuantity BOLTZMANN = SIQuantity.of(1.380649e-23, "kgm2/s2K");
 
     /**
-     * The Cesium 133 ground state hyperfine structure transition frequency. This value is exact since the 2006 redefinition of
-     * the SI base units.
+     * The Cesium 133 ground state hyperfine structure transition frequency. This value is exact since the 1967
+     * definition of the second.
      */
     public static final Frequency CESIUM133_FREQUENCY = Frequency.of(9192631770d, "Hz");
 
@@ -61,7 +61,7 @@ public final class Constants
 
     /**
      * Mass of a proton. See <a href="https://en.wikipedia.org/wiki/Physical_constant">Wikipedia Physical constant</a>. This
-     * value of this physical constant has an uncertainty of 5.1e-37.
+     * value of this physical constant has an uncertainty of 5.1e-37 kg.
      */
     public static final Mass PROTONMASS = Mass.of(1.67262192369e-27, "kg");
 
@@ -71,7 +71,7 @@ public final class Constants
      */
     public static final SIQuantity G = SIQuantity.of(6.67430e-11, "m3/kgs2");
 
-    /** Speed of light in vacuum. This value is exact (since the 2006 redefinition of the SI base units). */
+    /** Speed of light in vacuum. This value is exact (since the 1983 definition of the meter). */
     public static final Speed LIGHTSPEED = Speed.of(299792458, "m/s");
 
     /**
@@ -97,8 +97,8 @@ public final class Constants
 
     /**
      * The luminous efficacy Kcd of monochromatic radiation of frequency 540x10^12 Hz (540 THz). This is the frequency of a
-     * green-colored light at approximately the peak sensitivity of the human eye. This value is exact since the 2006
-     * redefinition of the SI base units.
+     * green-colored light at approximately the peak sensitivity of the human eye. This value is exact since the 1979
+     * definition of the candela.
      */
     public static final SIQuantity LUMINOUS_EFFICACY_540THZ = SIQuantity.of(683d, "cdsrs3/kgm2");
 
@@ -108,7 +108,7 @@ public final class Constants
     /** Ratio of circumference of circle and its radius. */
     public static final Dimensionless TAU = new Dimensionless(Math.PI * 2, Unitless.BASE);
 
-    /** Euler's constant. */
+    /** Euler's number, the base of the natural logarithm. */
     public static final Dimensionless E = new Dimensionless(Math.E, Unitless.BASE);
 
     /** Golden ratio. */

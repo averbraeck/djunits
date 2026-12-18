@@ -200,7 +200,7 @@ public class ElectricPotential extends Quantity<ElectricPotential>
         /** The dimensions of the electric potential: kgm2/s3A. */
         public static final SIUnit SI_UNIT = SIUnit.of("kgm2/s3A");
 
-        /** Gray. */
+        /** Volt. */
         public static final ElectricPotential.Unit V = new ElectricPotential.Unit("V", "V", "volt", IdentityScale.SCALE,
                 UnitSystem.SI_DERIVED, SIPrefixes.getSiPrefix(""));
 

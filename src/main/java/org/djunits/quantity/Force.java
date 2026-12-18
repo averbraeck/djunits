@@ -248,7 +248,7 @@ public class Force extends Quantity<Force>
         /** The dimensions of force: kgm/s2. */
         public static final SIUnit SI_UNIT = SIUnit.of("kgm/s2");
 
-        /** Gray. */
+        /** Newton. */
         public static final Force.Unit N =
                 new Force.Unit("N", "N", "newton", IdentityScale.SCALE, UnitSystem.SI_DERIVED, SIPrefixes.getSiPrefix(""));
 

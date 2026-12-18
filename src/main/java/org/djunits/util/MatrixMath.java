@@ -138,7 +138,7 @@ public final class MatrixMath
      * Return whether the matrix is skew-symmetric, using a default tolerance.
      * @param aSi the row-major storage of the matrix
      * @param n the order of the matrix
-     * @return whether the matrix is symmetric
+     * @return whether the matrix is skew-symmetric
      */
     public static boolean isSkewSymmetric(final double[] aSi, final int n)
     {
@@ -150,7 +150,7 @@ public final class MatrixMath
      * @param aSi the row-major storage of the matrix
      * @param n the order of the matrix
      * @param tol the tolerance in SI units
-     * @return whether the matrix is symmetric
+     * @return whether the matrix is skew-symmetric
      */
     public static boolean isSkewSymmetric(final double[] aSi, final int n, final double tol)
     {
@@ -346,7 +346,7 @@ public final class MatrixMath
     // ---------- Determinant ----------
 
     /**
-     * Calculate the determinant, based on the role of Sarrus. See
+     * Calculate the determinant, based on the rule of Sarrus. See
      * <a href="https://en.wikipedia.org/wiki/Rule_of_Sarrus">https://en.wikipedia.org/wiki/Rule_of_Sarrus</a>.
      * @param aSi the row-major storage of the matrix
      * @param n the order of the matrix

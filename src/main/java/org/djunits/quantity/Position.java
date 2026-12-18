@@ -193,7 +193,7 @@ public class Position extends ComparableAbsQuantity<Position, Length, Position.R
         /**
          * Get a reference point for the position, based on its id. Return null when the id could not be found.
          * @param id the id
-         * @return the PositionReference object
+         * @return the Position.Reference object
          */
         public static Reference get(final String id)
         {
