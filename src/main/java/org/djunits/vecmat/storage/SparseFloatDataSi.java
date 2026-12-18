@@ -1,7 +1,9 @@
 package org.djunits.vecmat.storage;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.Objects;
 
 import org.djunits.quantity.def.Quantity;
@@ -209,10 +211,12 @@ public class SparseFloatDataSi implements DataGridSi<SparseFloatDataSi>
     }
 
     /**
-     * Instantiate a data object with an indexed collection of values. Note that a safe copy of the data is stored.
+     * Instantiate a data object with an indexed collection of values. The values can be provided in any order. Note that a safe
+     * copy of the data is stored.
      * @param indexedData the sparse data in an indexed format
      * @param rows the number of rows
      * @param cols the number of columns
+     * @throws IllegalArgumentException when the collection contains more than one value for the same row and column
      * @throws IndexOutOfBoundsException when a row or column index of an element is out of bounds
      * @param <Q> the quantity type
      */
@@ -227,8 +231,11 @@ public class SparseFloatDataSi implements DataGridSi<SparseFloatDataSi>
         this.cols = cols;
         this.sparseData = new float[indexedData.size()];
         this.indexes = new int[indexedData.size()];
+        // the indexes have to be in increasing order, since get() uses a binary search
+        var sortedData = new ArrayList<>(indexedData);
+        sortedData.sort(Comparator.comparingInt(value -> value.getRow() * cols + value.getColumn()));
         int index = 0;
-        for (var value : indexedData)
+        for (var value : sortedData)
         {
             Throw.when(value.getRow() >= rows, IndexOutOfBoundsException.class, "Row index for indexed value %s out of bounds",
                     value.toString());
@@ -237,6 +244,7 @@ public class SparseFloatDataSi implements DataGridSi<SparseFloatDataSi>
             this.sparseData[index] = (float) value.si();
             this.indexes[index++] = value.getRow() * this.cols + value.getColumn();
         }
+        checkIndexes(this.indexes);
     }
 
     /**
