@@ -12,6 +12,10 @@ import java.util.NoSuchElementException;
 
 import org.djunits.quantity.Angle;
 import org.djunits.quantity.Direction;
+import org.djunits.quantity.Length;
+import org.djunits.quantity.Position;
+import org.djunits.quantity.Temperature;
+import org.djunits.quantity.TemperatureDifference;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -826,4 +830,37 @@ public class AbsVector2Test
         assertThrows(IllegalStateException.class, () -> v.asAbsVectorNCol());
     }
 
+    /**
+     * Test that subtracting absolute values with another reference point takes the offset between the references into account,
+     * just like subtracting two absolute quantities.
+     */
+    @Test
+    @DisplayName("subtract() with different reference points")
+    public void testSubtractOtherReference()
+    {
+        var celsius = new AbsVector2.Col<>(new Vector2.Col<TemperatureDifference>(20.0, 30.0, Temperature.Unit.degC),
+                Temperature.Reference.CELSIUS);
+        var kelvin = new AbsVector2.Col<>(new Vector2.Col<TemperatureDifference>(273.15, 283.15, Temperature.Unit.K),
+                Temperature.Reference.KELVIN);
+        assertArrayEquals(new double[] {20.0, 20.0}, celsius.subtract(kelvin).getSiArray(), 1E-10);
+        assertArrayEquals(new double[] {-20.0, -20.0}, kelvin.subtract(celsius).getSiArray(), 1E-10);
+        assertArrayEquals(new double[] {20.0, 30.0},
+                celsius.subtract(new Temperature(273.15, Temperature.Unit.K)).getSiArray(), 1E-10);
+
+        // without a transformation between the reference points, the result is undefined
+        var refA = new Position.Reference("SUBTRACT_A", "origin A");
+        var refB = new Position.Reference("SUBTRACT_B", "origin B");
+        try
+        {
+            var a = new AbsVector2.Col<>(new Vector2.Col<Length>(1.0, 2.0, Length.Unit.m), refA);
+            var b = new AbsVector2.Col<>(new Vector2.Col<Length>(1.0, 2.0, Length.Unit.m), refB);
+            assertThrows(IllegalArgumentException.class, () -> a.subtract(b));
+            assertThrows(IllegalArgumentException.class, () -> a.subtract(new Position(1.0, Length.Unit.m, refB)));
+        }
+        finally
+        {
+            refA.unregister();
+            refB.unregister();
+        }
+    }
 }
