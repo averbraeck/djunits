@@ -204,7 +204,7 @@ public class Time extends ComparableAbsQuantity<Time, Duration, Time.Reference>
         /**
          * Get a reference point for the time, based on its id. Return null when the id could not be found.
          * @param id the id
-         * @return the TimeReference object
+         * @return the Time.Reference object
          */
         public static Reference get(final String id)
         {

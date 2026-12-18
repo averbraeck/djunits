@@ -149,7 +149,7 @@ public class TemperatureDifference extends Quantity<TemperatureDifference>
     /**
      * Calculate the division of TemperatureDifference and TemperatureDifference, which results in a Dimensionless quantity.
      * @param v quantity
-     * @return quantity as a division of TemperatureDifference and Temperature
+     * @return quantity as a division of TemperatureDifference and TemperatureDifference
      */
     public Dimensionless divide(final TemperatureDifference v)
     {

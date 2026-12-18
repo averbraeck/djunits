@@ -203,7 +203,7 @@ public class Direction extends AbsQuantity<Direction, Angle, Reference>
         /**
          * Get a reference point for the direction, based on its id. Return null when the id could not be found.
          * @param id the id
-         * @return the DirectionReference object
+         * @return the Direction.Reference object
          */
         public static Reference get(final String id)
         {

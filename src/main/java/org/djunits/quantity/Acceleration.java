@@ -258,7 +258,7 @@ public class Acceleration extends Quantity<Acceleration>
         public static final Acceleration.Unit g =
                 new Acceleration.Unit("g", "standard gravity", CONST_GRAVITY, UnitSystem.OTHER);
 
-        /** Gal or cm/s. */
+        /** Gal or cm/s2. */
         public static final Acceleration.Unit Gal = new Acceleration.Unit("Gal", "gal", 0.01, UnitSystem.CGS);
 
         /**

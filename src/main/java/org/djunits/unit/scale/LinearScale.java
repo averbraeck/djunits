@@ -35,7 +35,7 @@ public class LinearScale implements Scale
     }
 
     /**
-     * Construct a Scale for linear transformations, with a numerator and denominator. To transform, e.g., m/s to km/h, a
+     * Construct a Scale for linear transformations, with a numerator and denominator. To transform, e.g., km/h to m/s, a
      * numerator of 1000 (a km is 1000 m) and a denominator of 3600 (an hour is 3600 seconds) is used.
      * @param numerator the factor by which this number has to be multiplied to convert it to the base (e.g., SI) unit.
      * @param denominator the factor by which this number has to be divided to convert it to the base (e.g., SI) unit.

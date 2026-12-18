@@ -183,7 +183,7 @@ public class AngularAcceleration extends Quantity<AngularAcceleration>
     /******************************************************************************************************/
 
     /**
-     * AngularAcceleration.Unit encodes the units of angle (radians or degrees per second squared).
+     * AngularAcceleration.Unit encodes the units of angular acceleration (radians or degrees per second squared).
      * <p>
      * Copyright (c) 2025-2026 Delft University of Technology, Jaffalaan 5, 2628 BX Delft, the Netherlands. All rights reserved.
      * See for project information <a href="https://djunits.org" target="_blank">https://djunits.org</a>. The DJUNITS project is

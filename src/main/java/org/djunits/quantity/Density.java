@@ -183,7 +183,7 @@ public class Density extends Quantity<Density>
     @SuppressWarnings("checkstyle:constantname")
     public static class Unit extends AbstractUnit<Density>
     {
-        /** The dimensions of the absorbed dose: kg/m3. */
+        /** The dimensions of density: kg/m3. */
         public static final SIUnit SI_UNIT = SIUnit.of("kg/m3");
 
         /** kg/m^3. */

@@ -16,7 +16,7 @@ import org.djunits.unit.system.UnitSystem;
 import org.djutils.exceptions.Throw;
 
 /**
- * Temperature is the absolute equivalent of Temperature, and represents a true temperature rather than a temperature
+ * Temperature is the absolute equivalent of TemperatureDifference, and represents a true temperature rather than a temperature
  * difference. The Temperature class checks that it does not store values below 0 K.
  * <p>
  * Copyright (c) 2025-2026 Delft University of Technology, Jaffalaan 5, 2628 BX Delft, the Netherlands. All rights reserved. See
@@ -286,7 +286,7 @@ public class Temperature extends ComparableAbsQuantity<Temperature, TemperatureD
          * Define a new reference point for the absolute temperature, with an offset to 0 kelvin.
          * @param id the id
          * @param name the name or explanation
-         * @param offset the offset w.r.t. offsetReference
+         * @param offset the offset of this scale relative to 0 kelvin
          */
         public Reference(final String id, final String name, final TemperatureDifference offset)
         {

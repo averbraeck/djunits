@@ -87,7 +87,8 @@ public class SIUnit implements UnitInterface<SIQuantity>
      * both be translated to a dimensions object with vector {0,0,1,1,-2,0,0,0,0}. It is allowed to use 0 or 1 for the
      * dimensions. Having the same unit in the numerator and the denominator is not seen as a problem: the values are subtracted
      * from each other, so m/m will have a length dimensionality of 0. Dimensions between -9 and 9 are allowed. Spaces, periods
-     * and ^ are taken out, but other characters are not allowed and will lead to a UnitException. The order of allowed units is
+     * and ^ are taken out, but other characters are not allowed and will lead to a UnitRuntimeException. The order of allowed
+     * units is
      * arbitrary, so "kg/ms2" is accepted as well as "kg/s^2.m".
      * @param siString the string to parse
      * @return the corresponding SI dimensions
@@ -294,8 +295,8 @@ public class SIUnit implements UnitInterface<SIQuantity>
     }
 
     /**
-     * Subtract an SIUnit (dim2) from another SIUnit (dim1) and return the new SIUnit. Usually, dimensions are added as a result
-     * of division of scalars.
+     * Subtract an SIUnit (dim2) from another SIUnit (dim1) and return the new SIUnit. Usually, dimensions are subtracted as
+     * a result of division of scalars.
      * @param dim1 the first set of dimensions
      * @param dim2 the second set of dimensions that will be subtracted from dim1
      * @return the new dimensions with the difference of the dimensions in the parameters
@@ -441,7 +442,7 @@ public class SIUnit implements UnitInterface<SIQuantity>
     }
 
     /**
-     * Return the SI unit as an array string representation, e.g., [0, 0, 0, 1, 1, -2, 0, 0, 0, 0].
+     * Return the SI unit as an array string representation, e.g., [0, 0, 1, 1, -2, 0, 0, 0, 0].
      * @return the SI unit as an array string representation
      */
     public String toArrayString()

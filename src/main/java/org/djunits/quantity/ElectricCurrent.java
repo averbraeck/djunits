@@ -152,9 +152,9 @@ public class ElectricCurrent extends Quantity<ElectricCurrent>
     }
 
     /**
-     * Calculate the multiplication of ElectricalCurrent and ElectricalPotential, which results in a Power scalar.
+     * Calculate the multiplication of ElectricCurrent and ElectricPotential, which results in a Power scalar.
      * @param v scalar
-     * @return scalar as a multiplication of ElectricalCurrent and ElectricalPotential
+     * @return scalar as a multiplication of ElectricCurrent and ElectricPotential
      */
     public Power multiply(final ElectricPotential v)
     {
@@ -162,9 +162,9 @@ public class ElectricCurrent extends Quantity<ElectricCurrent>
     }
 
     /**
-     * Calculate the multiplication of ElectricalCurrent and Duration, which results in a ElectricalCharge scalar.
+     * Calculate the multiplication of ElectricCurrent and Duration, which results in a ElectricCharge scalar.
      * @param v scalar
-     * @return scalar as a multiplication of ElectricalCurrent and Duration
+     * @return scalar as a multiplication of ElectricCurrent and Duration
      */
     public ElectricCharge multiply(final Duration v)
     {
@@ -172,10 +172,10 @@ public class ElectricCurrent extends Quantity<ElectricCurrent>
     }
 
     /**
-     * Calculate the multiplication of ElectricalCurrent and ElectricalResistance, which results in a ElectricalPotential
+     * Calculate the multiplication of ElectricCurrent and ElectricalResistance, which results in a ElectricPotential
      * scalar.
      * @param v scalar
-     * @return scalar as a multiplication of ElectricalCurrent and ElectricalResistance
+     * @return scalar as a multiplication of ElectricCurrent and ElectricalResistance
      */
     public ElectricPotential multiply(final ElectricalResistance v)
     {
@@ -183,9 +183,9 @@ public class ElectricCurrent extends Quantity<ElectricCurrent>
     }
 
     /**
-     * Calculate the division of ElectricalCurrent and ElectricalPotential, which results in a ElectricalConductance scalar.
+     * Calculate the division of ElectricCurrent and ElectricPotential, which results in a ElectricalConductance scalar.
      * @param v scalar
-     * @return scalar as a division of ElectricalCurrent and ElectricalPotential
+     * @return scalar as a division of ElectricCurrent and ElectricPotential
      */
     public ElectricalConductance divide(final ElectricPotential v)
     {
@@ -193,9 +193,9 @@ public class ElectricCurrent extends Quantity<ElectricCurrent>
     }
 
     /**
-     * Calculate the division of ElectricalCurrent and ElectricalConductance, which results in a ElectricalPotential scalar.
+     * Calculate the division of ElectricCurrent and ElectricalConductance, which results in a ElectricPotential scalar.
      * @param v scalar
-     * @return scalar as a division of ElectricalCurrent and ElectricalConductance
+     * @return scalar as a division of ElectricCurrent and ElectricalConductance
      */
     public ElectricPotential divide(final ElectricalConductance v)
     {
@@ -239,11 +239,11 @@ public class ElectricCurrent extends Quantity<ElectricCurrent>
         /** megaampere. */
         public static final ElectricCurrent.Unit MA = Units.resolve(ElectricCurrent.Unit.class, "MA");
 
-        /** statampere (GCS ESU). */
+        /** statampere (CGS ESU). */
         public static final ElectricCurrent.Unit statA =
                 A.deriveUnit("statA", "statA", "statampere", 3.335641E-10, UnitSystem.CGS_ESU, null);
 
-        /** abampere (GCS EMU). */
+        /** abampere (CGS EMU). */
         public static final ElectricCurrent.Unit abA = A.deriveUnit("abA", "abA", "abampere", 10.0, UnitSystem.CGS_EMU, null);
 
         /**
