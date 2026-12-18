@@ -165,9 +165,10 @@ public class Temperature extends ComparableAbsQuantity<Temperature, TemperatureD
     }
 
     /**
-     * Returns a Temperature representation of a textual representation of a value with a unit, and the KELVIN reference. The
-     * String representation that can be parsed is the double value in the unit, followed by a localized or English abbreviation
-     * of the unit. Spaces are allowed, but not required, between the value and the unit.
+     * Returns a Temperature representation of a textual representation of a value with a unit. The String representation that
+     * can be parsed is the double value in the unit, followed by a localized or English abbreviation of the unit. Spaces are
+     * allowed, but not required, between the value and the unit. The temperature is relative to the 'natural' reference point
+     * of the unit, e.g., CELSIUS for "20 degC".
      * @param text the textual representation to parse into a Temperature
      * @return the Scalar representation of the value in its unit
      * @throws IllegalArgumentException when the text cannot be parsed
@@ -175,7 +176,8 @@ public class Temperature extends ComparableAbsQuantity<Temperature, TemperatureD
      */
     public static Temperature valueOf(final String text)
     {
-        return new Temperature(Quantity.valueOf(text, TemperatureDifference.ZERO), Reference.KELVIN);
+        TemperatureDifference temp = Quantity.valueOf(text, TemperatureDifference.ZERO);
+        return new Temperature(temp, temp.getDisplayUnit().getReference());
     }
 
     /**
