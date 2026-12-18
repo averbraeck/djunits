@@ -325,4 +325,16 @@ class TemperatureTest
         TemperatureDifference t2 = TemperatureDifference.of(20, "K");
         assertThrows(IllegalArgumentException.class, () -> t1.subtract(t2));
     }
+
+    /**
+     * Test the Reaumur scale, where water freezes at 0 and boils at 80 degrees.
+     */
+    @Test
+    void testReaumur()
+    {
+        Temperature freezing = new Temperature(0.0, Temperature.Unit.degRe);
+        assertEquals(273.15, freezing.relativeTo(Temperature.Reference.KELVIN).si(), 1E-9);
+        Temperature boiling = new Temperature(80.0, Temperature.Unit.degRe);
+        assertEquals(373.15, boiling.relativeTo(Temperature.Reference.KELVIN).si(), 1E-9);
+    }
 }

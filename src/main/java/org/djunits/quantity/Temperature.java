@@ -362,7 +362,7 @@ public class Temperature extends ComparableAbsQuantity<Temperature, TemperatureD
 
         /** Degree Reaumur. */
         public static final Temperature.Unit degRe = new Temperature.Unit("degRe", "\u00B0R\u00E9", "degree Reaumur",
-                new LinearScale(4.0 / 5.0), UnitSystem.OTHER, null);
+                new LinearScale(5.0 / 4.0), UnitSystem.OTHER, null);
 
         /** the default reference for this unit (used for absolute quantities). */
         private Reference reference;

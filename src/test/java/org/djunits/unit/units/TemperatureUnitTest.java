@@ -49,7 +49,7 @@ public class TemperatureUnitTest extends AbstractLinearUnitTest<Temperature.Unit
         assertEquals(9.0 / 5.0, getMultiplicationFactorTo(Temperature.Unit.degC, Temperature.Unit.degF), 0.0001,
                 "one DEGREE CELSIUS is 9/5 DEGREE FAHRENHEIT");
         checkUnitRatioNameAndAbbreviation(Temperature.Unit.degR, 5. / 9., 0.0001, "degree Rankine", "\u00B0R");
-        checkUnitRatioNameAndAbbreviation(Temperature.Unit.degRe, 0.8, 0.000001, "degree Reaumur", "\u00B0R\u00E9");
+        checkUnitRatioNameAndAbbreviation(Temperature.Unit.degRe, 5.0 / 4.0, 0.000001, "degree Reaumur", "\u00B0R\u00E9");
     }
 
     /**
