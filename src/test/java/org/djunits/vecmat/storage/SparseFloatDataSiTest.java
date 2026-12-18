@@ -522,4 +522,38 @@ public class SparseFloatDataSiTest
         assertNotEquals(a, null);
         assertNotEquals(a, "string");
     }
+
+    /**
+     * Test that the values of a collection can be provided in any order.
+     */
+    @Test
+    @DisplayName("ctor(Collection): values in arbitrary order")
+    public void testCtorCollectionUnsorted()
+    {
+        Collection<FloatSparseValue<Length>> col = new ArrayList<>();
+        col.add(new FloatSparseValue<>(1, 1, 7.0f));
+        col.add(new FloatSparseValue<>(0, 0, 3.0f));
+        col.add(new FloatSparseValue<>(0, 1, 5.0f));
+
+        SparseFloatDataSi d = new SparseFloatDataSi(col, 2, 2);
+        assertEquals(3.0, d.get(0, 0), 1e-12);
+        assertEquals(5.0, d.get(0, 1), 1e-12);
+        assertEquals(0.0, d.get(1, 0), 1e-12);
+        assertEquals(7.0, d.get(1, 1), 1e-12);
+        assertEquals(new SparseFloatDataSi(new double[] {3.0, 5.0, 0.0, 7.0}, 2, 2), d);
+    }
+
+    /**
+     * Test that two values for the same cell are refused, as it is unclear which one to use.
+     */
+    @Test
+    @DisplayName("ctor(Collection): duplicate cells")
+    public void testCtorCollectionDuplicate()
+    {
+        Collection<FloatSparseValue<Length>> col = new ArrayList<>();
+        col.add(new FloatSparseValue<>(0, 1, 5.0f));
+        col.add(new FloatSparseValue<>(0, 0, 3.0f));
+        col.add(new FloatSparseValue<>(0, 1, 6.0f));
+        assertThrows(IllegalArgumentException.class, () -> new SparseFloatDataSi(col, 2, 2));
+    }
 }

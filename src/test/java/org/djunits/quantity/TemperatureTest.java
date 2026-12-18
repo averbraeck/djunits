@@ -325,4 +325,34 @@ class TemperatureTest
         TemperatureDifference t2 = TemperatureDifference.of(20, "K");
         assertThrows(IllegalArgumentException.class, () -> t1.subtract(t2));
     }
+
+    /**
+     * Test that valueOf(text) uses the natural reference point of the unit, just like of(value, unitString).
+     */
+    @Test
+    void testValueOfNaturalReference()
+    {
+        Temperature celsius = Temperature.valueOf("20 degC");
+        assertSame(Temperature.Reference.CELSIUS, celsius.getReference());
+        assertEquals(293.15, celsius.relativeTo(Temperature.Reference.KELVIN).si(), 1E-9);
+        assertEquals(Temperature.of(20.0, "degC"), celsius);
+
+        Temperature fahrenheit = Temperature.valueOf("212 degF");
+        assertSame(Temperature.Reference.FAHRENHEIT, fahrenheit.getReference());
+        assertEquals(373.15, fahrenheit.relativeTo(Temperature.Reference.KELVIN).si(), 1E-9);
+
+        assertSame(Temperature.Reference.KELVIN, Temperature.valueOf("300 K").getReference());
+    }
+
+    /**
+     * Test the Reaumur scale, where water freezes at 0 and boils at 80 degrees.
+     */
+    @Test
+    void testReaumur()
+    {
+        Temperature freezing = new Temperature(0.0, Temperature.Unit.degRe);
+        assertEquals(273.15, freezing.relativeTo(Temperature.Reference.KELVIN).si(), 1E-9);
+        Temperature boiling = new Temperature(80.0, Temperature.Unit.degRe);
+        assertEquals(373.15, boiling.relativeTo(Temperature.Reference.KELVIN).si(), 1E-9);
+    }
 }

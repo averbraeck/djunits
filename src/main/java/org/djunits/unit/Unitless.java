@@ -65,7 +65,7 @@ public class Unitless extends AbstractUnit<Dimensionless>
     @Override
     public Dimensionless ofSi(final double si, final UnitInterface<Dimensionless> displayUnit)
     {
-        return new Dimensionless(si, (Unitless) displayUnit);
+        return new Dimensionless(si, (Unitless) displayUnit, true);
     }
 
     @Override

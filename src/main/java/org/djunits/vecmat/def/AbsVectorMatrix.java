@@ -261,26 +261,48 @@ public abstract class AbsVectorMatrix<A extends AbsQuantity<A, Q, ?>, Q extends 
     }
 
     /**
-     * Return a relative vector or matrix with entries that contain the absolute value minus the absolute decrement.
+     * Return a relative vector or matrix with entries that contain the absolute value minus the absolute decrement. The values
+     * of 'other' will be transformed to the reference point of this vector or matrix.
      * @param other the vector or matrix that contains the values by which to decrease the values of the vector or matrix
      * @return a vector or matrix with entries that are decremented by the given vector or matrix values
+     * @throws IllegalArgumentException when the reference points are unequal and cannot be transformed to each other
      */
     public VMQ subtract(final VMA other)
     {
-        return this.relativeVecMat.instantiateSi(
-                ArrayMath.subtract(this.relativeVecMat.unsafeSiArray(), other.getRelativeVecMat().unsafeSiArray()),
-                getDisplayUnit());
+        double[] difference =
+                ArrayMath.subtract(this.relativeVecMat.unsafeSiArray(), other.getRelativeVecMat().unsafeSiArray());
+        if (!getReference().equals(other.getReference()))
+        {
+            // the offset is the origin of the other reference point, expressed relative to this reference point
+            A otherOrigin = other.getReference().instantiate(getDisplayUnit().ofSi(0.0, getDisplayUnit()));
+            difference = ArrayMath.add(difference, -siRelativeToReference(otherOrigin));
+        }
+        return this.relativeVecMat.instantiateSi(difference, getDisplayUnit());
     }
 
     /**
-     * Return a relative vector or matrix with entries that contain the absolute value minus the absolute decrement.
+     * Return a relative vector or matrix with entries that contain the absolute value minus the absolute decrement. The
+     * decrement will be transformed to the reference point of this vector or matrix.
      * @param decrement the absolute quantity by which to decrease the values of the vector or matrix
      * @return a vector or matrix with entries that are decremented by the given decrement
+     * @throws IllegalArgumentException when the reference points are unequal and cannot be transformed to each other
      */
     public VMQ subtract(final A decrement)
     {
-        return this.relativeVecMat.instantiateSi(ArrayMath.add(this.relativeVecMat.unsafeSiArray(), -decrement.si()),
-                getDisplayUnit());
+        return this.relativeVecMat.instantiateSi(
+                ArrayMath.add(this.relativeVecMat.unsafeSiArray(), -siRelativeToReference(decrement)), getDisplayUnit());
+    }
+
+    /**
+     * Return the SI value of an absolute quantity, relative to the reference point of this vector or matrix.
+     * @param quantity the absolute quantity
+     * @return the SI value of the quantity, relative to the reference point of this vector or matrix
+     * @throws IllegalArgumentException when the reference points are unequal and cannot be transformed to each other
+     */
+    @SuppressWarnings({"unchecked", "rawtypes"}) // the reference type of A and of the reference are the same, but unknown here
+    private double siRelativeToReference(final A quantity)
+    {
+        return ((AbsQuantity) quantity).relativeTo((Reference) getReference()).si();
     }
 
     // ------------------------------------ AS() METHODS ------------------------------------

@@ -47,7 +47,8 @@ public class SIPrefix
         this.defaultTextualPrefix = defaultTextualPrefix;
         this.prefixName = prefixName;
         this.exponent = exponent;
-        this.factor = Math.pow(10.0, exponent);
+        // parse instead of Math.pow, which may be 1 ulp off (e.g., 1.0000000000000001E-24 for yocto on some JDKs)
+        this.factor = Double.parseDouble("1E" + exponent);
         this.defaultDisplayPrefix = defaultDisplayPrefix;
         this.type = type;
     }

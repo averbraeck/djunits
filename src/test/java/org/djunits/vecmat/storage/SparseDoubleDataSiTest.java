@@ -459,4 +459,38 @@ public class SparseDoubleDataSiTest
         assertNotEquals(a, null);
         assertNotEquals(a, "string");
     }
+
+    /**
+     * Test that the values of a collection can be provided in any order.
+     */
+    @Test
+    @DisplayName("ctor(Collection): values in arbitrary order")
+    public void testCtorCollectionUnsorted()
+    {
+        Collection<DoubleSparseValue<Length>> col = new ArrayList<>();
+        col.add(new DoubleSparseValue<>(1, 1, 7.0));
+        col.add(new DoubleSparseValue<>(0, 0, 3.0));
+        col.add(new DoubleSparseValue<>(0, 1, 5.0));
+
+        SparseDoubleDataSi d = new SparseDoubleDataSi(col, 2, 2);
+        assertEquals(3.0, d.get(0, 0), 1e-12);
+        assertEquals(5.0, d.get(0, 1), 1e-12);
+        assertEquals(0.0, d.get(1, 0), 1e-12);
+        assertEquals(7.0, d.get(1, 1), 1e-12);
+        assertEquals(new SparseDoubleDataSi(new double[] {3.0, 5.0, 0.0, 7.0}, 2, 2), d);
+    }
+
+    /**
+     * Test that two values for the same cell are refused, as it is unclear which one to use.
+     */
+    @Test
+    @DisplayName("ctor(Collection): duplicate cells")
+    public void testCtorCollectionDuplicate()
+    {
+        Collection<DoubleSparseValue<Length>> col = new ArrayList<>();
+        col.add(new DoubleSparseValue<>(0, 1, 5.0));
+        col.add(new DoubleSparseValue<>(0, 0, 3.0));
+        col.add(new DoubleSparseValue<>(0, 1, 6.0));
+        assertThrows(IllegalArgumentException.class, () -> new SparseDoubleDataSi(col, 2, 2));
+    }
 }

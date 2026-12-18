@@ -803,4 +803,21 @@ public class AbsQuantityTest
 
         }
     }
+
+    /**
+     * Verifies that interpolation works for display units that are not the SI unit, also when the two display units differ.
+     */
+    @Test
+    void interpolateAbsoluteNonSiUnits()
+    {
+        Position mid = ComparableAbsQuantity.interpolate(pos(10000, this.refA, Length.Unit.km),
+                pos(20000, this.refA, Length.Unit.km), 0.5);
+        assertEquals(15000.0, mid.si(), 1e-9);
+        assertSame(Length.Unit.km, mid.getDisplayUnit());
+
+        Position mixed = ComparableAbsQuantity.interpolate(pos(1000, this.refA, Length.Unit.km),
+                pos(2000, this.refA, Length.Unit.m), 0.25);
+        assertEquals(1250.0, mixed.si(), 1e-9);
+        assertSame(Length.Unit.km, mixed.getDisplayUnit());
+    }
 }
