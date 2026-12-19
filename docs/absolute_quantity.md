@@ -13,7 +13,7 @@ Absolute quantities therefore have three fields as compared to two fields for a 
 - the relative value in SI or BASE units relative to the reference point (e.g., an `Angle` of &pi;/4 rad).
 - the display unit to use (e.g., `Angle.Unit.deg`).
 
-The above example results in a north-easterly direction, since a positive `Angle` is defined clockwise when viewed from above. 
+The above example results in a north-easterly direction, since a positive `Angle` is defined counter-clockwise when viewed from above. 
 
 The relation between (relative) quantities and absolute quantities is sketched in the class diagram below. Note that whereas the absolute quantities are inherited from the `AbsQuantity` class, we inherit a relative quantity in DJUNITS from the class `Quantity`, without a 'relative' prefix.
 
