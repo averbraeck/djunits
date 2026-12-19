@@ -270,4 +270,17 @@ public class NumberFormatTest
         assertEquals(" 90.00 km/h", s);
     }
 
+
+    /**
+     * Test that a width of 0 formats the number without padding, for all formats that use the width.
+     */
+    @Test
+    public void testWidthZero()
+    {
+        Length l = Length.of(21.75, "km");
+        assertEquals("21.8 km", l.format(QuantityFormat.instance().setFixedFloat().setDecimals(1).setWidth(0)));
+        assertEquals("2.2E+01 km", l.format(QuantityFormat.instance().setScientific().setDecimals(1).setWidth(0)));
+        assertEquals("21.8E+00 km", l.format(QuantityFormat.instance().setEngineering().setDecimals(1).setWidth(0)));
+        assertEquals("2.2E+01 km", l.format(QuantityFormat.instance().setFixedWithSciFallback().setDecimals(1).setWidth(0)));
+    }
 }

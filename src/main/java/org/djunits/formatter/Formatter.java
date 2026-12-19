@@ -216,7 +216,7 @@ public abstract class Formatter<C extends FormatContext>
     String formatFixedFloat(final double val)
     {
         String gs = this.ctx.groupingSeparator ? "%," : "%";
-        String fmt = gs + this.ctx.width + "." + this.ctx.decimals + "f";
+        String fmt = gs + widthSpecifier() + "." + this.ctx.decimals + "f";
         return String.format(fmt, val);
     }
 
@@ -227,7 +227,7 @@ public abstract class Formatter<C extends FormatContext>
      */
     String formatScientific(final double val)
     {
-        String fmt = "%" + this.ctx.width + "." + this.ctx.decimals + (this.ctx.upperE ? "E" : "e");
+        String fmt = "%" + widthSpecifier() + "." + this.ctx.decimals + (this.ctx.upperE ? "E" : "e");
         return String.format(fmt, val);
     }
 
@@ -298,6 +298,15 @@ public abstract class Formatter<C extends FormatContext>
         }
 
         return fixed;
+    }
+
+    /**
+     * Return the width for use in a format string. A width of 0 means no minimum width, for which Java wants no width at all.
+     * @return the width for use in a format string
+     */
+    private String widthSpecifier()
+    {
+        return this.ctx.width == 0 ? "" : String.valueOf(this.ctx.width);
     }
 
     /**
